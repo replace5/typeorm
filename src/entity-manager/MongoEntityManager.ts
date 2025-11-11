@@ -150,6 +150,10 @@ export class MongoEntityManager extends EntityManager {
                     return new objectIdInstance(id);
                 }
 
+                if (typeof id === "number") {
+                    return id;
+                }
+
                 if (typeof id === "object") {
                     if (id instanceof objectIdInstance) {
                         return id;
@@ -157,7 +161,7 @@ export class MongoEntityManager extends EntityManager {
 
                     const propertyName = metadata.objectIdColumn!.propertyName;
 
-                    if (id[propertyName] instanceof objectIdInstance) {
+                    if (id[propertyName] instanceof objectIdInstance || typeof id[propertyName] === "number") {
                         return id[propertyName];
                     }
                 }
